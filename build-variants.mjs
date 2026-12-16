@@ -47,6 +47,18 @@ const variants = {
       '#141619': '#151216', '20, 22, 25': '21, 18, 22',
     },
   },
+  'variant-neon': {
+    title: 'Неон-нуар',
+    emblem: 'emblem-noir.jpg',
+    fonts: '',
+    script: true, // подключить themes/neon.js как theme.js
+    colors: {
+      '#E63926': '#FF2E3B', '#C82D1C': '#E01F2C', '230, 57, 38': '255, 46, 59',
+      '#0B0D10': '#050506', '11, 13, 16': '5, 5, 6',
+      '#141619': '#0D0D10', '20, 22, 25': '13, 13, 16',
+      '#1C2026': '#15151A', '#080A0D': '#030304', '8, 10, 13': '3, 3, 4',
+    },
+  },
 };
 
 const textExt = new Set(['.html', '.css', '.js', '.svg']);
@@ -103,6 +115,9 @@ for (const [name, v] of Object.entries(variants)) {
         /(<\/div>\s*\n\s*<!-- Interactive Armory-style Pipeline Console -->)/,
         `</div>\n        $1`,
       );
+      if (v.script) {
+        text = text.replace(/<\/body>/, `  <script src="theme.js" defer></script>\n</body>`);
+      }
     }
     await writeFile(file, text);
   }
@@ -110,6 +125,9 @@ for (const [name, v] of Object.entries(variants)) {
   const layout = await readFile(join(root, 'themes', '_hero-layout.css'), 'utf8');
   const theme = await readFile(join(root, 'themes', `${name.replace('variant-', '')}.css`), 'utf8');
   await writeFile(join(dst, 'theme.css'), `${theme}\n${layout}`);
+  if (v.script) {
+    await copyFile(join(root, 'themes', `${name.replace('variant-', '')}.js`), join(dst, 'theme.js'));
+  }
   await mkdir(join(dst, 'assets'), { recursive: true });
   await copyFile(join(root, 'assets-src', v.emblem), join(dst, 'assets', v.emblem));
   console.log(`✓ ${name} — ${v.title}`);

@@ -36,13 +36,15 @@
     .open { margin-top: 10px; font-weight: 600; font-size: .9rem; color: var(--accent); }
     .swatches { display: flex; gap: 6px; margin-top: 4px; }
     .swatches i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); }
+    .card--hit { border-color: rgba(255,46,59,.45); box-shadow: 0 0 40px rgba(255,46,59,.15); }
+    .thumb--neon { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-40deg) brightness(.95); }
     footer { margin-top: 48px; color: #6C7380; font-size: .85rem; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <div class="eyebrow">Vertical Group · предложения по дизайну</div>
-    <h1>Три варианта интерфейса для сайта</h1>
+    <h1>Четыре варианта интерфейса для сайта</h1>
     <p class="lead">
       Тексты, разделы, калькулятор, квиз и формы одинаковые во всех вариантах, меняется только внешний вид.
       Откройте оригинал и любой вариант в соседних вкладках, чтобы сравнить.
@@ -89,6 +91,17 @@
           <span class="name">Улучшенный оригинал</span>
           <span class="desc">Фирменный стиль сохранён, добавлены логотип VG в «прицеле» на главном экране, красно-синее сияние, градиентные акценты и отклик карточек.</span>
           <div class="swatches"><i style="background:#0C0A0C"></i><i style="background:#F7F5F2"></i><i style="background:#E63926"></i></div>
+          <span class="open">Открыть →</span>
+        </div>
+      </a>
+
+      <a class="card card--hit" href="variant-neon/" style="--accent:#FF2E3B; --glow:rgba(255,46,59,.22); --thumb-bg:radial-gradient(circle at 50% 50%, #2a0508, #050506 70%)">
+        <div class="thumb"><img class="thumb--neon" src="variant-neon/assets/emblem-noir.jpg" alt=""></div>
+        <div class="body">
+          <span class="tag">Вариант 4 · живой интерфейс 🔥</span>
+          <span class="name">Неон-нуар</span>
+          <span class="desc">Сайт как кинотрейлер: заставка с логотипом, летящие искры, прожектор за курсором, 3D-эмблема и карточки, «магнитные» кнопки, бегущая строка.</span>
+          <div class="swatches"><i style="background:#050506"></i><i style="background:#F7F5F2"></i><i style="background:#FF2E3B"></i></div>
           <span class="open">Открыть →</span>
         </div>
       </a>
