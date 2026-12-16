@@ -59,6 +59,19 @@ const variants = {
       '#1C2026': '#15151A', '#080A0D': '#030304', '8, 10, 13': '3, 3, 4',
     },
   },
+  'variant-mono': {
+    title: 'Монолит',
+    emblemMarkup: 'mono-emblem.html', // векторная монограмма V|G вместо фото
+    fonts: 'family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Manrope:wght@400;500;600;700',
+    script: true,
+    colors: {
+      '#E63926': '#F2F2F2', '#C82D1C': '#FFFFFF', '230, 57, 38': '242, 242, 242',
+      '#0B0D10': '#000000', '11, 13, 16': '0, 0, 0',
+      '#141619': '#070707', '20, 22, 25': '7, 7, 7',
+      '#1C2026': '#0C0C0C', '#080A0D': '#000000', '8, 10, 13': '0, 0, 0', '5, 6, 8': '0, 0, 0',
+      '#9CA2AC': '#8C8C8C', '#6C7380': '#5A5A5A', '#F7F5F2': '#EDEDED', '247, 245, 242': '237, 237, 237',
+    },
+  },
 };
 
 const textExt = new Set(['.html', '.css', '.js', '.svg']);
@@ -89,6 +102,10 @@ const emblemHtml = (file) => `
 
 for (const [name, v] of Object.entries(variants)) {
   const dst = join(root, name);
+  // Эмблема — либо фото, либо готовая разметка (например, SVG-монограмма) из папки themes/
+  const emblem = v.emblemMarkup
+    ? `\n${await readFile(join(root, 'themes', v.emblemMarkup), 'utf8')}`
+    : emblemHtml(v.emblem);
   await rm(dst, { recursive: true, force: true });
   await cp(src, dst, { recursive: true });
 
@@ -109,7 +126,7 @@ for (const [name, v] of Object.entries(variants)) {
       // Эмблема — сразу после текстового блока главного экрана.
       text = text.replace(
         /(<div class="vg-hero__top">)/,
-        `<div class="vg-hero__head">${emblemHtml(v.emblem)}\n        $1`,
+        `<div class="vg-hero__head">${emblem}\n        $1`,
       );
       text = text.replace(
         /(<\/div>\s*\n\s*<!-- Interactive Armory-style Pipeline Console -->)/,
@@ -124,11 +141,14 @@ for (const [name, v] of Object.entries(variants)) {
 
   const layout = await readFile(join(root, 'themes', '_hero-layout.css'), 'utf8');
   const theme = await readFile(join(root, 'themes', `${name.replace('variant-', '')}.css`), 'utf8');
-  await writeFile(join(dst, 'theme.css'), `${theme}\n${layout}`);
+  // Сначала общая раскладка, потом тема — чтобы тема могла её переопределить.
+  await writeFile(join(dst, 'theme.css'), `${layout}\n${theme}`);
   if (v.script) {
     await copyFile(join(root, 'themes', `${name.replace('variant-', '')}.js`), join(dst, 'theme.js'));
   }
-  await mkdir(join(dst, 'assets'), { recursive: true });
-  await copyFile(join(root, 'assets-src', v.emblem), join(dst, 'assets', v.emblem));
+  if (v.emblem) {
+    await mkdir(join(dst, 'assets'), { recursive: true });
+    await copyFile(join(root, 'assets-src', v.emblem), join(dst, 'assets', v.emblem));
+  }
   console.log(`✓ ${name} — ${v.title}`);
 }

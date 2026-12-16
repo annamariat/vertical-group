@@ -1,0 +1,27 @@
+          <figure class="vg-hero__emblem mono-emblem" aria-hidden="true">
+            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Внешнее кольцо и безель с делениями, как на часах -->
+              <circle class="mono-draw" cx="200" cy="200" r="188" stroke="currentColor" stroke-opacity=".35" stroke-width=".8" pathLength="1"/>
+              <g class="mono-bezel">
+                <circle cx="200" cy="200" r="172" stroke="currentColor" stroke-opacity=".5" stroke-width="6" stroke-dasharray="0.6 8.4"/>
+                <circle cx="200" cy="200" r="172" stroke="currentColor" stroke-width="10" stroke-dasharray="1.2 88.86" stroke-dashoffset="0.6"/>
+              </g>
+              <circle class="mono-draw" cx="200" cy="200" r="158" stroke="currentColor" stroke-opacity=".18" stroke-width=".8" pathLength="1"/>
+
+              <!-- Вертикаль и перекрестие — главный мотив логотипа -->
+              <line class="mono-draw mono-draw--slow" x1="200" y1="78" x2="200" y2="322" stroke="currentColor" stroke-width="1.4" pathLength="1"/>
+              <line class="mono-draw mono-draw--slow" x1="152" y1="200" x2="248" y2="200" stroke="currentColor" stroke-width="1.4" pathLength="1"/>
+              <rect class="mono-diamond" x="194" y="194" width="12" height="12" transform="rotate(45 200 200)" fill="#000" stroke="currentColor" stroke-width="1.2"/>
+
+              <!-- Буквы -->
+              <!-- Как на логотипе: G — сверху справа, V — снизу слева -->
+              <text class="mono-letter" x="272" y="182" text-anchor="middle">G</text>
+              <text class="mono-letter" x="128" y="296" text-anchor="middle">V</text>
+
+              <!-- Подпись по кругу -->
+              <defs>
+                <path id="mono-arc" d="M 62 200 A 138 138 0 0 0 338 200"/>
+              </defs>
+              <text class="mono-caption"><textPath href="#mono-arc" startOffset="50%" text-anchor="middle">VERTICAL · GROUP · OFFICIAL · COMMUNITY</textPath></text>
+            </svg>
+          </figure>

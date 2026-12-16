@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="original/assets/avatar_vg_circle.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Montserrat:wght@200&display=swap" rel="stylesheet">
   <style>
     :root { --bg: #0B0D10; --card: #141619; --text: #F7F5F2; --muted: #9CA2AC; --line: rgba(255,255,255,.08); }
     * { box-sizing: border-box; }
@@ -38,13 +38,15 @@
     .swatches i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); }
     .card--hit { border-color: rgba(255,46,59,.45); box-shadow: 0 0 40px rgba(255,46,59,.15); }
     .thumb--neon { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-40deg) brightness(.95); }
+    .card--mono { border-radius: 2px; }
+    .thumb--mono svg { width: 52%; }
     footer { margin-top: 48px; color: #6C7380; font-size: .85rem; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <div class="eyebrow">Vertical Group · предложения по дизайну</div>
-    <h1>Четыре варианта интерфейса для сайта</h1>
+    <h1>Пять вариантов интерфейса для сайта</h1>
     <p class="lead">
       Тексты, разделы, калькулятор, квиз и формы одинаковые во всех вариантах, меняется только внешний вид.
       Откройте оригинал и любой вариант в соседних вкладках, чтобы сравнить.
@@ -102,6 +104,27 @@
           <span class="name">Неон-нуар</span>
           <span class="desc">Сайт как кинотрейлер: заставка с логотипом, летящие искры, прожектор за курсором, 3D-эмблема и карточки, «магнитные» кнопки, бегущая строка.</span>
           <div class="swatches"><i style="background:#050506"></i><i style="background:#F7F5F2"></i><i style="background:#FF2E3B"></i></div>
+          <span class="open">Открыть →</span>
+        </div>
+      </a>
+
+      <a class="card card--mono" href="variant-mono/" style="--accent:#FFFFFF; --glow:rgba(255,255,255,.1); --thumb-bg:#000">
+        <div class="thumb thumb--mono" aria-hidden="true">
+          <svg viewBox="0 0 400 400" fill="none">
+            <circle cx="200" cy="200" r="188" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+            <circle cx="200" cy="200" r="172" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-dasharray="0.6 8.4"/>
+            <line x1="200" y1="78" x2="200" y2="322" stroke="#fff" stroke-width="1.6"/>
+            <line x1="152" y1="200" x2="248" y2="200" stroke="#fff" stroke-width="1.6"/>
+            <rect x="194" y="194" width="12" height="12" transform="rotate(45 200 200)" fill="#000" stroke="#fff" stroke-width="1.4"/>
+            <text x="272" y="182" text-anchor="middle" fill="#fff" font-family="Montserrat, sans-serif" font-weight="200" font-size="118">G</text>
+            <text x="128" y="296" text-anchor="middle" fill="#fff" font-family="Montserrat, sans-serif" font-weight="200" font-size="118">V</text>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="tag">Вариант 5 · точность в каждой детали</span>
+          <span class="name">Монолит</span>
+          <span class="desc">Только чёрный и платина, острые углы, линии в 1 пиксель, симметрия. Монограмма V|G с безелем, как у часов, нумерация разделов N°, метки-уголки и координаты курсора.</span>
+          <div class="swatches"><i style="background:#000"></i><i style="background:#8C8C8C"></i><i style="background:#FFFFFF"></i></div>
           <span class="open">Открыть →</span>
         </div>
       </a>

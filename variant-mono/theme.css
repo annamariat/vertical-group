@@ -1,0 +1,555 @@
+/* ---------- Общая раскладка главного экрана: текст слева, эмблема справа ---------- */
+.vg-hero__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 420px);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.vg-hero__head .vg-hero__top {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.vg-hero__emblem {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+.vg-hero__emblem img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+@media (max-width: 960px) {
+  .vg-hero__head {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .vg-hero__emblem {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: min(260px, 68vw);
+  }
+
+  .vg-hero__head .vg-hero__top {
+    grid-row: 2;
+  }
+}
+
+/* ==========================================================================
+   Вариант 5 — «МОНОЛИТ»
+   Для человека, который любит чёрный, изысканность и точность в каждой детали.
+   Принципы:
+   • только чёрный, графит и платиново-белый — ни одного цветного пятна;
+   • острые углы вместо скруглений, линии толщиной в 1 пиксель — как на чертеже;
+   • контраст не цветом, а толщиной шрифта: тонкий Montserrat 200 + плотный 500;
+   • метки-уголки на каждом блоке, нумерация разделов N° 01…, координаты курсора;
+   • главный экран по центру — симметрия, монограмма V|G с безелем, как у часов.
+   ========================================================================== */
+
+:root {
+  --font-display: 'Montserrat', 'Manrope', sans-serif;
+  --font-body: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-lg: 2px;
+  --radius-md: 2px;
+  --radius-sm: 1px;
+  --radius-pill: 2px;
+  --radius: 2px;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-copper: rgba(255, 255, 255, 0.5);
+  --copper-glow: rgba(255, 255, 255, 0.05);
+  --platinum: linear-gradient(100deg, #9A9A9A 0%, #FFFFFF 40%, #BDBDBD 60%, #FFFFFF 80%, #8C8C8C 100%);
+  --ease-precise: cubic-bezier(0.65, 0, 0.35, 1);
+  counter-reset: mono-sec;
+}
+
+/* ---------- Фон: чистый чёрный и сетка-«миллиметровка» по 12 колонкам ---------- */
+html,
+body {
+  background-color: #000000;
+}
+
+body {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: calc(min(1200px, 100vw) / 12) 100%;
+  background-position: center top;
+}
+
+::selection {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* ---------- Шапка ---------- */
+.vg-header {
+  background-color: rgba(0, 0, 0, 0.82);
+  border-bottom: 1px solid var(--line);
+}
+
+.vg-nav a {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Типографика ---------- */
+.vg-hero__title,
+.vg-h2 {
+  font-family: var(--font-display);
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+.vg-hero__title {
+  font-size: clamp(1.9rem, 3.5vw, 3.15rem);
+  line-height: 1.22;
+}
+
+.vg-h2 {
+  font-size: clamp(1.55rem, 2.7vw, 2.3rem);
+  line-height: 1.28;
+}
+
+.vg-em {
+  font-style: normal;
+  font-weight: 500;
+  color: transparent;
+  background: var(--platinum);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: none;
+  animation: monoSheen 9s var(--ease-precise) infinite;
+}
+
+@keyframes monoSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* «3 секунды» — контурные буквы: деталь, которую замечаешь не сразу */
+.vg-hero__title .vg-accent {
+  color: transparent;
+  -webkit-text-stroke: 1px #FFFFFF;
+  font-weight: 500;
+}
+
+/* Нумерация разделов вместо штриховки: N° 01, N° 02… */
+.vg-hero,
+.vg-section {
+  counter-increment: mono-sec;
+}
+
+.vg-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: #8C8C8C;
+}
+
+.vg-eyebrow-hatch {
+  display: none;
+}
+
+.vg-eyebrow::before {
+  content: "N°\00a0" counter(mono-sec, decimal-leading-zero);
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: #FFFFFF;
+  letter-spacing: 0.12em;
+  padding-right: 14px;
+  margin-right: 4px;
+  border-right: 1px solid var(--line-strong);
+}
+
+/* ---------- Главный экран: симметрия по центру ---------- */
+.vg-hero {
+  padding-top: 56px;
+}
+
+.vg-hero::before {
+  background-image: none;
+}
+
+.vg-hero::after {
+  background: radial-gradient(700px 420px at 50% 22%, rgba(255, 255, 255, 0.06), transparent 70%);
+  animation: none;
+}
+
+.vg-hero__head {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  gap: 28px;
+  margin-bottom: 56px;
+}
+
+.vg-hero__head .vg-hero__top {
+  grid-row: 2;
+  max-width: 980px;
+}
+
+.vg-hero__emblem {
+  grid-column: 1;
+  grid-row: 1;
+  width: clamp(190px, 20vw, 250px);
+  color: #FFFFFF;
+}
+
+.vg-hero__subtitle {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 720px;
+}
+
+.vg-hero__cta-row,
+.vg-hero__head .vg-eyebrow {
+  justify-content: center;
+}
+
+.vg-hero__rule-banner {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* Монограмма: линии «прорисовываются», безель медленно вращается */
+.mono-emblem svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mono-letter {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 200;
+  font-size: 118px;
+  fill: currentColor;
+}
+
+.mono-caption {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.32em;
+  fill: currentColor;
+  fill-opacity: 0.55;
+}
+
+.mono-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: monoDraw 1.8s var(--ease-precise) 0.2s forwards;
+}
+
+.mono-draw--slow {
+  animation-duration: 2.4s;
+  animation-delay: 0.5s;
+}
+
+@keyframes monoDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.mono-bezel {
+  transform-origin: 200px 200px;
+  animation: monoBezel 120s linear infinite;
+}
+
+@keyframes monoBezel {
+  to { transform: rotate(360deg); }
+}
+
+.mono-letter,
+.mono-caption,
+.mono-diamond {
+  opacity: 0;
+  animation: monoFade 1.2s var(--ease-precise) 1.4s forwards;
+}
+
+@keyframes monoFade {
+  to { opacity: 1; }
+}
+
+/* ---------- Кнопки: прямоугольные, белое на чёрном, заливка «шторкой» ---------- */
+.vg-btn {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 0;
+}
+
+.vg-btn__orb {
+  border-radius: 0;
+}
+
+.vg-btn--primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #FFFFFF;
+  color: #000000;
+  border: 1px solid #FFFFFF;
+  box-shadow: none;
+}
+
+.vg-btn--primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #000000;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.55s var(--ease-precise);
+}
+
+.vg-btn--primary:hover {
+  background-color: #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: none;
+  transform: none;
+}
+
+.vg-btn--primary:hover::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.vg-btn--primary .vg-btn__orb {
+  background: #000000;
+  color: #FFFFFF;
+  transition: background-color 0.55s var(--ease-precise), color 0.55s var(--ease-precise);
+}
+
+.vg-btn--primary:hover .vg-btn__orb {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+.vg-btn--ghost {
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+}
+
+.vg-btn--ghost:hover {
+  border-color: #FFFFFF;
+}
+
+/* Там, где акцент — фон, текст чёрный */
+.vg-hero__rule-badge,
+.vg-tab-btn[aria-selected="true"],
+.vg-btn--ghost:hover .vg-btn__orb {
+  color: #000000;
+}
+
+/* ---------- Секции: тонкая линия с метками-рисками по краям ---------- */
+.vg-section {
+  border-top: 1px solid var(--line);
+}
+
+.vg-section--panel {
+  background-color: #030303;
+}
+
+.vg-section::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: min(1200px, 92%);
+  height: 9px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    linear-gradient(#FFFFFF, #FFFFFF) left center / 1px 9px no-repeat,
+    linear-gradient(#FFFFFF, #FFFFFF) right center / 1px 9px no-repeat,
+    linear-gradient(#FFFFFF, #FFFFFF) center center / 1px 9px no-repeat;
+  opacity: 0.55;
+}
+
+/* ---------- Блоки: острые углы и метки-уголки, как на чертеже ---------- */
+:is(.vg-dir-card, .vg-price-card, .vg-roi-card, .vg-step-card, .vg-gauge-card, .vg-trigger-card, .vg-term-card,
+    .vg-pipeline, .vg-calc-box, .vg-quiz-shell, .vg-form-panel, .vg-launch-console, .vg-table-wrap, .vg-faq-item) {
+  --c: rgba(255, 255, 255, 0.55);
+  --s: 10px;
+  border-radius: 2px;
+  box-shadow: none;
+  background-image:
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c));
+  background-repeat: no-repeat;
+  background-size:
+    var(--s) 1px, 1px var(--s), var(--s) 1px, 1px var(--s),
+    var(--s) 1px, 1px var(--s), var(--s) 1px, 1px var(--s);
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom;
+  transition: border-color 0.5s var(--ease-precise), --s 0.5s var(--ease-precise);
+}
+
+:is(.vg-dir-card, .vg-price-card, .vg-roi-card, .vg-step-card, .vg-gauge-card, .vg-trigger-card, .vg-term-card):hover {
+  --c: #FFFFFF;
+  --s: 22px;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Чтобы уголки «вырастали» плавно, браузеру нужно знать, что --s — это длина */
+@property --s {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 10px;
+}
+
+/* ---------- Перекрестие и координаты курсора (создаёт theme.js) ---------- */
+.mono-cross {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.mono-cross.is-on {
+  opacity: 1;
+}
+
+.mono-cross__x,
+.mono-cross__y {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.mono-cross__x {
+  left: 0;
+  right: 0;
+  height: 1px;
+  top: 0;
+  transform: translateY(var(--y, -10px));
+}
+
+.mono-cross__y {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  left: 0;
+  transform: translateX(var(--x, -10px));
+}
+
+.mono-cross__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(calc(var(--x, -100px) + 14px), calc(var(--y, -100px) + 14px));
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.45);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Указатель раздела справа: N° 03 / 13 ---------- */
+.mono-index {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  z-index: 56;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.mono-index__now {
+  color: #FFFFFF;
+  font-size: 12px;
+}
+
+.mono-index__rail {
+  position: relative;
+  width: 1px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mono-index__fill {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+  transition: transform 0.2s linear;
+}
+
+@media (max-width: 1280px) {
+  .mono-index {
+    display: none;
+  }
+}
+
+/* ---------- Телефон и «меньше движения» ---------- */
+@media (max-width: 760px) {
+  .vg-hero__title {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+    letter-spacing: 0.02em;
+  }
+
+  .vg-hero__emblem {
+    width: 170px;
+  }
+
+  .vg-eyebrow {
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-em,
+  .mono-bezel {
+    animation: none;
+  }
+
+  .mono-draw,
+  .mono-letter,
+  .mono-caption,
+  .mono-diamond {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
