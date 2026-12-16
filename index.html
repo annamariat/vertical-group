@@ -46,14 +46,14 @@
 <body>
   <main class="wrap">
     <div class="eyebrow">Vertical Group · предложения по дизайну</div>
-    <h1>Пять вариантов интерфейса для сайта</h1>
+    <h1>Четыре варианта интерфейса для сайта</h1>
     <p class="lead">
       Тексты, разделы, калькулятор, квиз и формы одинаковые во всех вариантах, меняется только внешний вид.
-      Откройте оригинал и любой вариант в соседних вкладках, чтобы сравнить.
+      Каждый вариант открывается в новой вкладке — удобно переключаться и сравнивать с оригиналом.
     </p>
 
     <div class="grid">
-      <a class="card" href="original/" style="--accent:#9CA2AC; --glow:rgba(255,255,255,.05); --thumb-bg:#141619">
+      <a class="card" href="original/" target="_blank" rel="noopener" style="--accent:#9CA2AC; --glow:rgba(255,255,255,.05); --thumb-bg:#141619">
         <div class="thumb"><img src="original/assets/avatar_vg_circle.svg" alt=""></div>
         <div class="body">
           <span class="tag">Сейчас на сайте</span>
@@ -64,21 +64,10 @@
         </div>
       </a>
 
-      <a class="card" href="variant-noir/" style="--accent:#E9E6E1; --glow:rgba(255,255,255,.1); --thumb-bg:#000">
-        <div class="thumb"><img src="variant-noir/assets/emblem-noir.jpg" alt=""></div>
-        <div class="body">
-          <span class="tag">Вариант 1</span>
-          <span class="name">Нуар</span>
-          <span class="desc">Чёрно-белое кино: силуэт в шляпе, плывущий дым, зерно плёнки. Заголовки антиквой с курсивом, белые кнопки.</span>
-          <div class="swatches"><i style="background:#000"></i><i style="background:#6E6E6E"></i><i style="background:#E9E6E1"></i></div>
-          <span class="open">Открыть →</span>
-        </div>
-      </a>
-
-      <a class="card" href="variant-gold/" style="--accent:#D4AF37; --glow:rgba(212,175,55,.14); --thumb-bg:#070604">
+      <a class="card" href="variant-gold/" target="_blank" rel="noopener" style="--accent:#D4AF37; --glow:rgba(212,175,55,.14); --thumb-bg:#070604">
         <div class="thumb"><img src="variant-gold/assets/emblem-gold.jpg" alt=""></div>
         <div class="body">
-          <span class="tag">Вариант 2</span>
+          <span class="tag">Вариант 1</span>
           <span class="name">Чёрное золото</span>
           <span class="desc">Закрытый клуб: эмблема с крыльями, переливающееся золото, капители, тонкие золотые рамки и разделители с ромбом.</span>
           <div class="swatches"><i style="background:#070604"></i><i style="background:#F5EFE3"></i><i style="background:#D4AF37"></i></div>
@@ -86,10 +75,10 @@
         </div>
       </a>
 
-      <a class="card" href="variant-red/" style="--accent:#E63926; --glow:rgba(230,57,38,.14); --thumb-bg:#151216">
+      <a class="card" href="variant-red/" target="_blank" rel="noopener" style="--accent:#E63926; --glow:rgba(230,57,38,.14); --thumb-bg:#151216">
         <div class="thumb"><img src="variant-red/assets/emblem-red.jpg" alt=""></div>
         <div class="body">
-          <span class="tag">Вариант 3</span>
+          <span class="tag">Вариант 2</span>
           <span class="name">Улучшенный оригинал</span>
           <span class="desc">Фирменный стиль сохранён, добавлены логотип VG в «прицеле» на главном экране, красно-синее сияние, градиентные акценты и отклик карточек.</span>
           <div class="swatches"><i style="background:#0C0A0C"></i><i style="background:#F7F5F2"></i><i style="background:#E63926"></i></div>
@@ -97,10 +86,10 @@
         </div>
       </a>
 
-      <a class="card card--hit" href="variant-neon/" style="--accent:#FF2E3B; --glow:rgba(255,46,59,.22); --thumb-bg:radial-gradient(circle at 50% 50%, #2a0508, #050506 70%)">
+      <a class="card card--hit" href="variant-neon/" target="_blank" rel="noopener" style="--accent:#FF2E3B; --glow:rgba(255,46,59,.22); --thumb-bg:radial-gradient(circle at 50% 50%, #2a0508, #050506 70%)">
         <div class="thumb"><img class="thumb--neon" src="variant-neon/assets/emblem-noir.jpg" alt=""></div>
         <div class="body">
-          <span class="tag">Вариант 4 · живой интерфейс 🔥</span>
+          <span class="tag">Вариант 3 · живой интерфейс 🔥</span>
           <span class="name">Неон-нуар</span>
           <span class="desc">Сайт как кинотрейлер: заставка с логотипом, летящие искры, прожектор за курсором, 3D-эмблема и карточки, «магнитные» кнопки, бегущая строка.</span>
           <div class="swatches"><i style="background:#050506"></i><i style="background:#F7F5F2"></i><i style="background:#FF2E3B"></i></div>
@@ -108,7 +97,7 @@
         </div>
       </a>
 
-      <a class="card card--mono" href="variant-mono/" style="--accent:#FFFFFF; --glow:rgba(255,255,255,.1); --thumb-bg:#000">
+      <a class="card card--mono" href="variant-mono/" target="_blank" rel="noopener" style="--accent:#FFFFFF; --glow:rgba(255,255,255,.1); --thumb-bg:#000">
         <div class="thumb thumb--mono" aria-hidden="true">
           <svg viewBox="0 0 400 400" fill="none">
             <circle cx="200" cy="200" r="188" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
@@ -121,7 +110,7 @@
           </svg>
         </div>
         <div class="body">
-          <span class="tag">Вариант 5 · точность в каждой детали</span>
+          <span class="tag">Вариант 4 · точность в каждой детали</span>
           <span class="name">Монолит</span>
           <span class="desc">Только чёрный и платина, острые углы, линии в 1 пиксель, симметрия. Монограмма V|G с безелем, как у часов, нумерация разделов N°, метки-уголки и координаты курсора.</span>
           <div class="swatches"><i style="background:#000"></i><i style="background:#8C8C8C"></i><i style="background:#FFFFFF"></i></div>
