@@ -40,6 +40,20 @@
     .thumb--neon { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-40deg) brightness(.95); }
     .card--mono { border-radius: 2px; }
     .thumb--mono svg { width: 52%; }
+    .dl { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .dl h2 { font-family: Oswald, sans-serif; font-size: 1.5rem; font-weight: 600; margin: 0 0 10px; }
+    .dl p { color: var(--muted); max-width: 720px; line-height: 1.6; margin: 0 0 22px; }
+    .dl p b { color: var(--text); }
+    .dl__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .dl__item {
+      display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--card); color: var(--text); text-decoration: none;
+      font-weight: 600; transition: border-color .25s, transform .25s;
+    }
+    .dl__item:hover { border-color: rgba(255,255,255,.3); transform: translateY(-2px); }
+    .dl__item span { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .dl__item em { font-style: normal; font-size: .8rem; color: var(--muted); font-weight: 500; }
+    .dl__item em::before { content: "↓ "; color: var(--text); }
     footer { margin-top: 48px; color: #6C7380; font-size: .85rem; }
   </style>
 </head>
@@ -118,6 +132,20 @@
         </div>
       </a>
     </div>
+
+    <section class="dl" aria-labelledby="dl-title">
+      <h2 id="dl-title">Скачать вариант для переноса на сайт</h2>
+      <p>
+        Готовый пакет: ваш сайт целиком с новым оформлением, без демо-полосы «Все варианты».
+        Внутри — <b>README.md</b> с пошаговой инструкцией и готовым текстом для ИИ-ассистента.
+      </p>
+      <div class="dl__list">
+        <a class="dl__item" href="downloads/vertical-group-gold.zip" download><span>Вариант 1</span>Чёрное золото<em>ZIP · 124 КБ</em></a>
+        <a class="dl__item" href="downloads/vertical-group-red.zip" download><span>Вариант 2</span>Улучшенный оригинал<em>ZIP · 103 КБ</em></a>
+        <a class="dl__item" href="downloads/vertical-group-neon.zip" download><span>Вариант 3</span>Неон-нуар<em>ZIP · 106 КБ</em></a>
+        <a class="dl__item" href="downloads/vertical-group-mono.zip" download><span>Вариант 4</span>Монолит<em>ZIP · 67 КБ</em></a>
+      </div>
+    </section>
 
     <footer>Подготовила Анна Вахрушева · макеты для обсуждения</footer>
   </main>

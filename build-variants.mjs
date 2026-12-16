@@ -92,14 +92,23 @@ const emblemHtml = (file) => `
             <img src="assets/${file}" alt="" width="640" height="640">
           </figure>`;
 
-for (const [name, v] of Object.entries(variants)) {
-  const dst = join(root, name);
+// Номер версии для «чистых» пакетов: у брата сейчас ?v=6, новая версия — ?v=7,
+// чтобы браузеры посетителей не взяли старые стили из памяти (кэша).
+const RELEASE_V = 7;
+
+/**
+ * Собирает один вариант.
+ * demo = true  — для показа: полоса «← Все варианты», пометка в заголовке вкладки;
+ * demo = false — «чистый» пакет для переноса на настоящий сайт.
+ */
+async function build(name, v, dst, demo) {
   // Эмблема — либо фото, либо готовая разметка (например, SVG-монограмма) из папки themes/
   const emblem = v.emblemMarkup
     ? `\n${await readFile(join(root, 'themes', v.emblemMarkup), 'utf8')}`
     : emblemHtml(v.emblem);
   await rm(dst, { recursive: true, force: true });
   await cp(src, dst, { recursive: true });
+  const ver = demo ? '' : `?v=${RELEASE_V}`;
 
   for (const file of await walk(dst)) {
     if (!textExt.has(extname(file))) continue;
@@ -110,11 +119,14 @@ for (const [name, v] of Object.entries(variants)) {
       const fontLink = v.fonts
         ? `\n  <link href="https://fonts.googleapis.com/css2?${v.fonts}&display=swap" rel="stylesheet">`
         : '';
+      if (!demo) {
+        text = text.replace(/(styles\.css|app\.js)\?v=\d+/g, `$1${ver}`);
+      }
       text = text.replace(
         /(<link rel="stylesheet" href="styles\.css\?v=\d+">)/,
-        `$1${fontLink}\n  <link rel="stylesheet" href="theme.css">`,
+        `$1${fontLink}\n  <link rel="stylesheet" href="theme.css${ver}">`,
       );
-      text = text.replace(/<title>/, `<title>[${v.title}] `);
+      if (demo) text = text.replace(/<title>/, `<title>[${v.title}] `);
       // Эмблема — сразу после текстового блока главного экрана.
       text = text.replace(
         /(<div class="vg-hero__top">)/,
@@ -125,10 +137,10 @@ for (const [name, v] of Object.entries(variants)) {
         `</div>\n        $1`,
       );
       if (v.script) {
-        text = text.replace(/<\/body>/, `  <script src="theme.js" defer></script>\n</body>`);
+        text = text.replace(/<\/body>/, `  <script src="theme.js${ver}" defer></script>\n</body>`);
       }
-      // Полоса над шапкой: возврат на страницу выбора и название варианта
-      text = text.replace(
+      // Полоса над шапкой: возврат на страницу выбора и название варианта (только в демо)
+      if (demo) text = text.replace(
         /<body([^>]*)>/,
         `<body$1>
   <div class="vg-back-bar">
@@ -145,8 +157,9 @@ for (const [name, v] of Object.entries(variants)) {
   const layout = await readFile(join(root, 'themes', '_hero-layout.css'), 'utf8');
   const theme = await readFile(join(root, 'themes', `${name.replace('variant-', '')}.css`), 'utf8');
   // Сначала общая раскладка, потом тема — чтобы тема могла её переопределить.
-  const back = await readFile(join(root, 'themes', '_back.css'), 'utf8');
-  await writeFile(join(dst, 'theme.css'), `${layout}\n${theme}\n${back}`);
+  const back = demo ? `\n${await readFile(join(root, 'themes', '_back.css'), 'utf8')}` : '';
+  const head = `/* VERTICAL GROUP — тема «${v.title}». Подключается ПОСЛЕ styles.css. */\n`;
+  await writeFile(join(dst, 'theme.css'), `${head}${layout}\n${theme}${back}`);
   if (v.script) {
     await copyFile(join(root, 'themes', `${name.replace('variant-', '')}.js`), join(dst, 'theme.js'));
   }
@@ -154,5 +167,69 @@ for (const [name, v] of Object.entries(variants)) {
     await mkdir(join(dst, 'assets'), { recursive: true });
     await copyFile(join(root, 'assets-src', v.emblem), join(dst, 'assets', v.emblem));
   }
-  console.log(`✓ ${name} — ${v.title}`);
+}
+
+// Инструкция, которая кладётся в каждый «чистый» пакет
+function instruction(name, v) {
+  const slug = name.replace('variant-', '');
+  const newFiles = ['`theme.css` — всё новое оформление (подключается после `styles.css`)'];
+  if (v.script) newFiles.push('`theme.js` — живые эффекты (подключается перед `</body>`, после `app.js`)');
+  if (v.emblem) newFiles.push(`\`assets/${v.emblem}\` — эмблема для главного экрана`);
+  return `# VERTICAL GROUP — вариант «${v.title}»
+
+Готовый к переносу пакет. Внутри — ваш сайт \`vertical-preview\` целиком
+(index.html, thank_you.html, styles.css, app.js, assets/) с новым оформлением.
+Тексты, разделы, калькулятор, квиз, формы и логика app.js не менялись.
+
+## Способ 1. Заменить файлы (если сайт не менялся после 17.12.2026)
+
+1. Сделайте резервную копию текущей папки сайта.
+2. Скопируйте ВСЁ содержимое этого архива поверх папки \`vertical-preview\`.
+3. Откройте сайт и обновите страницу (Ctrl+F5).
+
+## Способ 2. Перенести вручную или через ИИ (если в сайте уже есть свои правки)
+
+Что именно изменилось по сравнению с вашим сайтом:
+
+**Новые файлы**
+${newFiles.map((f) => `- ${f}`).join('\n')}
+
+**Изменённые файлы**
+- \`index.html\` и \`thank_you.html\`:
+  - после \`<link rel="stylesheet" href="styles.css?v=${RELEASE_V}">\` добавлено
+    подключение \`theme.css?v=${RELEASE_V}\`${v.fonts ? ' и дополнительных шрифтов Google Fonts' : ''};
+  - в \`index.html\` блок \`<div class="vg-hero__top">\` обёрнут в \`<div class="vg-hero__head">\`,
+    перед ним добавлен \`<figure class="vg-hero__emblem">\` с эмблемой;${v.script ? `
+  - перед \`</body>\` добавлено \`<script src="theme.js?v=${RELEASE_V}" defer></script>\`;` : ''}
+  - версия \`styles.css\` и \`app.js\` поднята до \`?v=${RELEASE_V}\` (сброс кэша у посетителей).
+- \`styles.css\`, \`app.js\`, SVG-логотипы: заменены только значения цветов
+  (например, \`${Object.keys(v.colors)[0]}\` → \`${Object.values(v.colors)[0]}\`), больше ничего.
+
+### Готовый текст для ИИ-ассистента
+
+> В архиве \`vertical-group-${slug}.zip\` лежит новая версия моего сайта vertical-preview с оформлением «${v.title}».
+> Перенеси оформление в мой текущий проект, ничего не ломая:
+> 1) скопируй новые файлы: ${newFiles.map((f) => f.split(' — ')[0]).join(', ')};
+> 2) в index.html и thank_you.html подключи theme.css сразу после styles.css${v.fonts ? ' и добавь <link> на шрифты Google Fonts из нового index.html' : ''}${v.script ? ', а theme.js — перед </body> после app.js' : ''};
+> 3) в index.html оберни <div class="vg-hero__top"> в <div class="vg-hero__head"> и вставь перед ним блок <figure class="vg-hero__emblem"> из нового index.html;
+> 4) в styles.css, app.js и SVG замени цвета так же, как в новой версии (сравни файлы построчно — меняются только цвета);
+> 5) подними версию ?v= у styles.css, app.js, theme.css до ${RELEASE_V};
+> 6) не меняй тексты, разметку разделов и логику app.js. Покажи мне итоговый diff.
+
+## Откат
+
+Если что-то пойдёт не так — верните резервную копию. Новое оформление целиком живёт
+в \`theme.css\`${v.script ? ' и `theme.js`' : ''}: если убрать их подключение, сайт станет прежним
+(кроме замены цветов в styles.css).
+
+Подготовила: Анна Вахрушева.
+`;
+}
+
+for (const [name, v] of Object.entries(variants)) {
+  await build(name, v, join(root, name), true);
+  const rel = join(root, 'release', name.replace('variant-', ''));
+  await build(name, v, rel, false);
+  await writeFile(join(rel, 'README.md'), instruction(name, v));
+  console.log(`✓ ${name} — ${v.title} (демо + пакет release/${name.replace('variant-', '')})`);
 }

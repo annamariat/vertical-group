@@ -12,10 +12,16 @@
 | `variant-neon/` | 3. Неон-нуар: заставка, искры, прожектор, 3D-наклоны |
 | `variant-mono/` | 4. Монолит: чёрный и платина, острые углы, монограмма V–G, детали-«чертёж» |
 
+## Пакеты для переноса на настоящий сайт
+
+- `release/<вариант>/` — «чистая» версия: без демо-полосы, версии файлов `?v=7`, внутри `README.md` с инструкцией и текстом для ИИ.
+- `downloads/vertical-group-<вариант>.zip` — те же пакеты в архивах (ссылки есть на странице выбора).
+
 ## Как устроено
 
 - `themes/*.css`, `themes/neon.js`, `themes/mono.js` — оформление каждого варианта поверх оригинальных стилей.
 - `build-variants.mjs` — собирает папки `variant-*` из `original/` и тем: `node build-variants.mjs`.
+- `make-zips.ps1` — упаковывает `release/` в `downloads/*.zip`: `powershell -ExecutionPolicy Bypass -File make-zips.ps1`.
 - `serve.mjs` — локальный просмотр: `node serve.mjs` → http://localhost:4310/
 
 Автор вариантов — Анна Вахрушева.
