@@ -486,3 +486,73 @@ body::before {
     animation: none;
   }
 }
+
+/* ---------- Полоса «← Все варианты» над шапкой (добавляется во все варианты) ----------
+   Стоит в самом верху страницы и ничего не перекрывает. Цвета и углы берутся
+   из переменных темы — в каждом варианте полоса сама подстраивается под стиль. */
+.vg-back-bar {
+  position: relative;
+  z-index: 61;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.88);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+}
+
+.vg-back-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+}
+
+.vg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 8px;
+  margin-left: -8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--text-main);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.vg-back:hover,
+.vg-back:focus-visible {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.vg-back:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+
+.vg-back__arrow {
+  color: var(--copper);
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.vg-back:hover .vg-back__arrow {
+  transform: translateX(-3px);
+}
+
+.vg-back-bar__name {
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vg-back-bar__name b {
+  color: var(--text-main);
+  font-weight: 600;
+}

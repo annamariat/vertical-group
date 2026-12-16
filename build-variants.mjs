@@ -16,6 +16,7 @@ const src = join(root, 'original');
 const variants = {
   'variant-gold': {
     title: 'Чёрное золото',
+    number: 1,
     emblem: 'emblem-gold.jpg',
     fonts: 'family=Cormorant+SC:wght@500;600;700',
     colors: {
@@ -28,6 +29,7 @@ const variants = {
   },
   'variant-red': {
     title: 'Улучшенный оригинал',
+    number: 2,
     emblem: 'emblem-red.jpg',
     fonts: '',
     colors: {
@@ -37,6 +39,7 @@ const variants = {
   },
   'variant-neon': {
     title: 'Неон-нуар',
+    number: 3,
     emblem: 'emblem-noir.jpg',
     fonts: '',
     script: true, // подключить themes/neon.js как theme.js
@@ -49,6 +52,7 @@ const variants = {
   },
   'variant-mono': {
     title: 'Монолит',
+    number: 4,
     emblemMarkup: 'mono-emblem.html', // векторная монограмма V|G вместо фото
     fonts: 'family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300&family=Manrope:wght@400;500;600;700',
     script: true,
@@ -123,6 +127,17 @@ for (const [name, v] of Object.entries(variants)) {
       if (v.script) {
         text = text.replace(/<\/body>/, `  <script src="theme.js" defer></script>\n</body>`);
       }
+      // Полоса над шапкой: возврат на страницу выбора и название варианта
+      text = text.replace(
+        /<body([^>]*)>/,
+        `<body$1>
+  <div class="vg-back-bar">
+    <div class="vg-container vg-back-bar__inner">
+      <a class="vg-back" href="../"><span class="vg-back__arrow" aria-hidden="true">←</span>Все варианты</a>
+      <span class="vg-back-bar__name">${v.number ? `Вариант ${v.number} · ` : ''}<b>${v.title}</b></span>
+    </div>
+  </div>`,
+      );
     }
     await writeFile(file, text);
   }
@@ -130,7 +145,8 @@ for (const [name, v] of Object.entries(variants)) {
   const layout = await readFile(join(root, 'themes', '_hero-layout.css'), 'utf8');
   const theme = await readFile(join(root, 'themes', `${name.replace('variant-', '')}.css`), 'utf8');
   // Сначала общая раскладка, потом тема — чтобы тема могла её переопределить.
-  await writeFile(join(dst, 'theme.css'), `${layout}\n${theme}`);
+  const back = await readFile(join(root, 'themes', '_back.css'), 'utf8');
+  await writeFile(join(dst, 'theme.css'), `${layout}\n${theme}\n${back}`);
   if (v.script) {
     await copyFile(join(root, 'themes', `${name.replace('variant-', '')}.js`), join(dst, 'theme.js'));
   }
