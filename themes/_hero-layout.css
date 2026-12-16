@@ -1,0 +1,51 @@
+/* ---------- Общая раскладка главного экрана: текст слева, эмблема справа ---------- */
+.vg-hero__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 420px);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.vg-hero__head .vg-hero__top {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: none;
+  margin-bottom: 0;
+}
+
+.vg-hero__emblem {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+.vg-hero__emblem img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+@media (max-width: 960px) {
+  .vg-hero__head {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .vg-hero__emblem {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: min(260px, 68vw);
+  }
+
+  .vg-hero__head .vg-hero__top {
+    grid-row: 2;
+  }
+}

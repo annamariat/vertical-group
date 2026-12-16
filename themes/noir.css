@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Вариант 1 — «НУАР»
+   Идея: чёрно-белое кино, силуэт в шляпе, белый дым. Никакого красного —
+   только чёрный, графит и серебро. Заголовки — классическая антиква с курсивом.
+   ========================================================================== */
+
+:root {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-copper: rgba(233, 230, 225, 0.45);
+  --copper-glow: rgba(255, 255, 255, 0.08);
+}
+
+/* Фон: убираем «инженерную» сетку, оставляем глубокий чёрный и зерно плёнки */
+body {
+  background-image: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noirGrain 0.9s steps(4) infinite;
+}
+
+@keyframes noirGrain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-12px, 8px); }
+  50% { transform: translate(10px, -6px); }
+  75% { transform: translate(-6px, -10px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Главный экран: вместо точечной матрицы — медленно плывущий дым */
+.vg-hero::before {
+  inset: -10%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.012' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  background-size: 900px 600px;
+  opacity: 0.35;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 75% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 75% 40%, #000 20%, transparent 75%);
+  animation: noirSmoke 40s linear infinite;
+}
+
+@keyframes noirSmoke {
+  from { background-position: 0 0; }
+  to { background-position: -900px 120px; }
+}
+
+.vg-hero::after {
+  background:
+    radial-gradient(520px circle at 78% 38%, rgba(255, 255, 255, 0.07), transparent 70%),
+    radial-gradient(380px circle at var(--hx, 32%) var(--hy, 26%), rgba(255, 255, 255, 0.05), transparent 72%);
+}
+
+/* Типографика */
+.vg-hero__title,
+.vg-h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.vg-hero__title {
+  font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+  line-height: 1.08;
+}
+
+.vg-em {
+  font-style: italic;
+  color: #FFFFFF;
+  text-shadow: 0 0 32px rgba(255, 255, 255, 0.28);
+}
+
+.vg-accent {
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.vg-eyebrow {
+  letter-spacing: 0.32em;
+  color: #BDBDBD;
+}
+
+.vg-eyebrow-hatch {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #FFFFFF);
+}
+
+/* Кнопки: белая «перчатка» на чёрном */
+.vg-btn--primary {
+  background-color: #EDEAE5;
+  color: #050505;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 40px rgba(255, 255, 255, 0.12);
+}
+
+.vg-btn--primary:hover {
+  background-color: #FFFFFF;
+  color: #000000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 14px 48px rgba(255, 255, 255, 0.22);
+}
+
+.vg-btn--primary .vg-btn__orb {
+  background-color: #050505;
+  color: #FFFFFF;
+}
+
+.vg-btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Секции: тонкая «киношная» линия вместо обычной рамки */
+.vg-section {
+  border-top: 0;
+}
+
+.vg-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(1200px, 90%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+}
+
+.vg-section--panel {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+/* Карточки: при наведении — лёгкий «прожектор» */
+:is(.vg-dir-card, .vg-price-card, .vg-roi-card, .vg-step-card, .vg-gauge-card, .vg-trigger-card, .vg-term-card) {
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+:is(.vg-dir-card, .vg-price-card, .vg-roi-card, .vg-step-card, .vg-gauge-card, .vg-trigger-card, .vg-term-card):hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Эмблема: фото в «солнечном затмении» из дыма */
+.vg-hero__emblem::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 58%, rgba(255, 255, 255, 0.18) 66%, transparent 74%);
+  filter: blur(10px);
+  animation: noirBreath 6s ease-in-out infinite;
+}
+
+.vg-hero__emblem img {
+  -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 71%);
+  mask-image: radial-gradient(circle, #000 62%, transparent 71%);
+  filter: grayscale(1) contrast(1.05);
+}
+
+@keyframes noirBreath {
+  0%, 100% { opacity: 0.6; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .vg-hero::before,
+  .vg-hero__emblem::before {
+    animation: none;
+  }
+}
+
+/* Там, где акцент — фон, текст делаем чёрным (иначе белое на белом) */
+.vg-hero__rule-badge,
+.vg-tab-btn[aria-selected="true"],
+.vg-btn--ghost:hover .vg-btn__orb {
+  color: #050505;
+}

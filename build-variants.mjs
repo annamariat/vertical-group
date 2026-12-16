@@ -1,0 +1,116 @@
+// Сборщик вариантов интерфейса Vertical Group.
+// Берёт точную копию сайта из папки original/ и для каждого варианта:
+//   1) копирует все файлы в свою папку (variant-noir/, variant-gold/, variant-red/);
+//   2) заменяет цвета прямо в файлах (там, где они вписаны числами, а не переменными);
+//   3) подключает поверх оригинальных стилей файл темы themes/<вариант>.css;
+//   4) добавляет на главный экран эмблему-картинку.
+// Запуск: node build-variants.mjs
+import { cp, readFile, writeFile, readdir, rm, mkdir, copyFile } from 'node:fs/promises';
+import { join, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('.', import.meta.url));
+const src = join(root, 'original');
+
+// Цвета оригинала → цвета варианта. Ключ — как цвет записан в исходных файлах.
+const variants = {
+  'variant-noir': {
+    title: 'Нуар',
+    emblem: 'emblem-noir.jpg',
+    fonts: 'family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600',
+    colors: {
+      '#E63926': '#E9E6E1', '#C82D1C': '#FFFFFF', '230, 57, 38': '233, 230, 225',
+      '#0B0D10': '#000000', '11, 13, 16': '0, 0, 0',
+      '#141619': '#0B0B0B', '20, 22, 25': '11, 11, 11',
+      '#1C2026': '#141414', '#080A0D': '#050505', '8, 10, 13': '5, 5, 5', '5, 6, 8': '3, 3, 3',
+      '#9CA2AC': '#A3A3A3', '#6C7380': '#6E6E6E',
+    },
+  },
+  'variant-gold': {
+    title: 'Чёрное золото',
+    emblem: 'emblem-gold.jpg',
+    fonts: 'family=Cormorant+SC:wght@500;600;700',
+    colors: {
+      '#E63926': '#D4AF37', '#C82D1C': '#B8922A', '230, 57, 38': '212, 175, 55',
+      '#0B0D10': '#070604', '11, 13, 16': '7, 6, 4',
+      '#141619': '#100E0A', '20, 22, 25': '16, 14, 10',
+      '#1C2026': '#18150F', '#080A0D': '#050403', '8, 10, 13': '5, 4, 3', '5, 6, 8': '4, 3, 2',
+      '#9CA2AC': '#B3AA98', '#6C7380': '#7A715F', '#F7F5F2': '#F5EFE3', '247, 245, 242': '245, 239, 227',
+    },
+  },
+  'variant-red': {
+    title: 'Улучшенный оригинал',
+    emblem: 'emblem-red.jpg',
+    fonts: '',
+    colors: {
+      '#0B0D10': '#0C0A0C', '11, 13, 16': '12, 10, 12',
+      '#141619': '#151216', '20, 22, 25': '21, 18, 22',
+    },
+  },
+};
+
+const textExt = new Set(['.html', '.css', '.js', '.svg']);
+
+function recolor(text, colors) {
+  for (const [from, to] of Object.entries(colors)) {
+    // Цвета в CSS бывают записаны и в верхнем, и в нижнем регистре.
+    const re = new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/, /g, ',\\s*'), 'gi');
+    text = text.replace(re, to);
+  }
+  return text;
+}
+
+async function walk(dir) {
+  const out = [];
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) out.push(...(await walk(p)));
+    else out.push(p);
+  }
+  return out;
+}
+
+const emblemHtml = (file) => `
+          <figure class="vg-hero__emblem" aria-hidden="true">
+            <img src="assets/${file}" alt="" width="640" height="640">
+          </figure>`;
+
+for (const [name, v] of Object.entries(variants)) {
+  const dst = join(root, name);
+  await rm(dst, { recursive: true, force: true });
+  await cp(src, dst, { recursive: true });
+
+  for (const file of await walk(dst)) {
+    if (!textExt.has(extname(file))) continue;
+    let text = await readFile(file, 'utf8');
+    text = recolor(text, v.colors);
+
+    if (extname(file) === '.html') {
+      const fontLink = v.fonts
+        ? `\n  <link href="https://fonts.googleapis.com/css2?${v.fonts}&display=swap" rel="stylesheet">`
+        : '';
+      text = text.replace(
+        /(<link rel="stylesheet" href="styles\.css\?v=\d+">)/,
+        `$1${fontLink}\n  <link rel="stylesheet" href="theme.css">`,
+      );
+      text = text.replace(/<title>/, `<title>[${v.title}] `);
+      // Эмблема — сразу после текстового блока главного экрана.
+      text = text.replace(
+        /(<div class="vg-hero__top">)/,
+        `<div class="vg-hero__head">${emblemHtml(v.emblem)}\n        $1`,
+      );
+      text = text.replace(
+        /(<\/div>\s*\n\s*<!-- Interactive Armory-style Pipeline Console -->)/,
+        `</div>\n        $1`,
+      );
+    }
+    await writeFile(file, text);
+  }
+
+  const layout = await readFile(join(root, 'themes', '_hero-layout.css'), 'utf8');
+  const theme = await readFile(join(root, 'themes', `${name.replace('variant-', '')}.css`), 'utf8');
+  await writeFile(join(dst, 'theme.css'), `${theme}\n${layout}`);
+  await mkdir(join(dst, 'assets'), { recursive: true });
+  await copyFile(join(root, 'assets-src', v.emblem), join(dst, 'assets', v.emblem));
+  console.log(`✓ ${name} — ${v.title}`);
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VERTICAL GROUP — варианты интерфейса</title>
+  <link rel="icon" type="image/svg+xml" href="original/assets/avatar_vg_circle.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0B0D10; --card: #141619; --text: #F7F5F2; --muted: #9CA2AC; --line: rgba(255,255,255,.08); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: var(--text);
+      background: radial-gradient(900px 500px at 0 0, rgba(230,57,38,.1), transparent 65%),
+                  radial-gradient(900px 600px at 100% 100%, rgba(40,60,110,.16), transparent 65%), var(--bg);
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 64px 24px 80px; }
+    .eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-family: Oswald, sans-serif; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.1; margin: 12px 0 14px; }
+    p.lead { color: var(--muted); max-width: 640px; margin: 0 0 44px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    a.card {
+      display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+      transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s, box-shadow .35s;
+    }
+    a.card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 40px var(--glow); }
+    .thumb { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--thumb-bg); border-bottom: 1px solid var(--line); }
+    .thumb img { width: 62%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+    .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .name { font-family: Oswald, sans-serif; font-size: 1.45rem; font-weight: 600; }
+    .desc { color: var(--muted); font-size: .92rem; line-height: 1.55; flex: 1; }
+    .open { margin-top: 10px; font-weight: 600; font-size: .9rem; color: var(--accent); }
+    .swatches { display: flex; gap: 6px; margin-top: 4px; }
+    .swatches i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); }
+    footer { margin-top: 48px; color: #6C7380; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">Vertical Group · предложения по дизайну</div>
+    <h1>Три варианта интерфейса для сайта</h1>
+    <p class="lead">
+      Тексты, разделы, калькулятор, квиз и формы одинаковые во всех вариантах, меняется только внешний вид.
+      Откройте оригинал и любой вариант в соседних вкладках, чтобы сравнить.
+    </p>
+
+    <div class="grid">
+      <a class="card" href="original/" style="--accent:#9CA2AC; --glow:rgba(255,255,255,.05); --thumb-bg:#141619">
+        <div class="thumb"><img src="original/assets/avatar_vg_circle.svg" alt=""></div>
+        <div class="body">
+          <span class="tag">Сейчас на сайте</span>
+          <span class="name">Оригинал</span>
+          <span class="desc">Точная копия текущего сайта: графит, красный акцент, «инженерная» сетка.</span>
+          <div class="swatches"><i style="background:#0B0D10"></i><i style="background:#F7F5F2"></i><i style="background:#E63926"></i></div>
+          <span class="open">Открыть →</span>
+        </div>
+      </a>
+
+      <a class="card" href="variant-noir/" style="--accent:#E9E6E1; --glow:rgba(255,255,255,.1); --thumb-bg:#000">
+        <div class="thumb"><img src="variant-noir/assets/emblem-noir.jpg" alt=""></div>
+        <div class="body">
+          <span class="tag">Вариант 1</span>
+          <span class="name">Нуар</span>
+          <span class="desc">Чёрно-белое кино: силуэт в шляпе, плывущий дым, зерно плёнки. Заголовки антиквой с курсивом, белые кнопки.</span>
+          <div class="swatches"><i style="background:#000"></i><i style="background:#6E6E6E"></i><i style="background:#E9E6E1"></i></div>
+          <span class="open">Открыть →</span>
+        </div>
+      </a>
+
+      <a class="card" href="variant-gold/" style="--accent:#D4AF37; --glow:rgba(212,175,55,.14); --thumb-bg:#070604">
+        <div class="thumb"><img src="variant-gold/assets/emblem-gold.jpg" alt=""></div>
+        <div class="body">
+          <span class="tag">Вариант 2</span>
+          <span class="name">Чёрное золото</span>
+          <span class="desc">Закрытый клуб: эмблема с крыльями, переливающееся золото, капители, тонкие золотые рамки и разделители с ромбом.</span>
+          <div class="swatches"><i style="background:#070604"></i><i style="background:#F5EFE3"></i><i style="background:#D4AF37"></i></div>
+          <span class="open">Открыть →</span>
+        </div>
+      </a>
+
+      <a class="card" href="variant-red/" style="--accent:#E63926; --glow:rgba(230,57,38,.14); --thumb-bg:#151216">
+        <div class="thumb"><img src="variant-red/assets/emblem-red.jpg" alt=""></div>
+        <div class="body">
+          <span class="tag">Вариант 3</span>
+          <span class="name">Улучшенный оригинал</span>
+          <span class="desc">Фирменный стиль сохранён, добавлены логотип VG в «прицеле» на главном экране, красно-синее сияние, градиентные акценты и отклик карточек.</span>
+          <div class="swatches"><i style="background:#0C0A0C"></i><i style="background:#F7F5F2"></i><i style="background:#E63926"></i></div>
+          <span class="open">Открыть →</span>
+        </div>
+      </a>
+    </div>
+
+    <footer>Подготовила Анна Вахрушева · макеты для обсуждения</footer>
+  </main>
+</body>
+</html>
