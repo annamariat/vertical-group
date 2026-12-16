@@ -10,7 +10,7 @@
   --neon: #FF2E3B;
   --neon-soft: rgba(255, 46, 59, 0.35);
   --neon-gradient: linear-gradient(100deg, #FF6A3D 0%, #FF2E3B 45%, #C0122A 100%);
-  --glass: rgba(18, 18, 22, 0.55);
+  --glass: rgba(14, 14, 18, 0.82);
   --border-subtle: rgba(255, 255, 255, 0.07);
   --border-strong: rgba(255, 255, 255, 0.14);
 }
@@ -38,6 +38,7 @@ body::before {
     radial-gradient(38vmax 30vmax at 15% 20%, rgba(255, 46, 59, 0.16), transparent 70%),
     radial-gradient(34vmax 28vmax at 85% 75%, rgba(120, 20, 60, 0.18), transparent 70%),
     radial-gradient(30vmax 24vmax at 60% 10%, rgba(255, 106, 61, 0.08), transparent 70%);
+  will-change: transform;
   animation: neonAurora 26s ease-in-out infinite alternate;
 }
 
@@ -48,14 +49,20 @@ body::before {
 }
 
 /* Прожектор за курсором (слой создаёт theme.js) */
+/* Оптимизация: раньше градиент во весь экран перерисовывался при каждом движении мыши.
+   Теперь это готовый круг, который видеокарта просто сдвигает (transform). */
 .neon-spot {
   position: fixed;
-  inset: 0;
+  left: -420px;
+  top: -420px;
+  width: 840px;
+  height: 840px;
   z-index: 55;
   pointer-events: none;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.055), rgba(255, 46, 59, 0.035) 40%, transparent 70%);
-  mix-blend-mode: screen;
-  transition: opacity 0.4s;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.055), rgba(255, 46, 59, 0.035) 40%, transparent 70%);
+  transform: translate3d(var(--mx, 50vw), var(--my, 40vh), 0);
+  will-change: transform;
 }
 
 /* Полоска прогресса прокрутки */
@@ -257,17 +264,19 @@ body::before {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -60%;
+  left: 0;
   width: 40%;
   pointer-events: none;
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  transform: skewX(-20deg);
+  transform: translateX(-150%) skewX(-20deg);
+  will-change: transform;
   animation: neonShine 3.8s ease-in-out infinite;
 }
 
+/* Блик движется через transform (видеокарта), а не через left (перерисовка) */
 @keyframes neonShine {
-  0%, 60% { left: -60%; }
-  100% { left: 130%; }
+  0%, 60% { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(330%) skewX(-20deg); }
 }
 
 .neon-magnet {
@@ -302,9 +311,8 @@ body::before {
 /* ---------- Стеклянные карточки с 3D-наклоном и бликом ---------- */
 :is(.vg-dir-card, .vg-price-card, .vg-roi-card, .vg-step-card, .vg-gauge-card, .vg-trigger-card, .vg-term-card) {
   position: relative;
+  /* Без backdrop-filter: размытие фона под десятками карточек дорого обходится при прокрутке */
   background-color: var(--glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 /* Наклон включается только когда карточка уже «появилась» (у брата своя анимация .vg-reveal) */

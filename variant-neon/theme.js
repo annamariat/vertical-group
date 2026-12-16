@@ -79,12 +79,28 @@
     canvas.setAttribute('aria-hidden', 'true');
     hero.prepend(canvas);
     const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let w = 0;
     let h = 0;
     let running = true;
-    const count = window.innerWidth < 760 ? 28 : 70;
+    const count = window.innerWidth < 760 ? 24 : 50;
     const parts = [];
+
+    // Оптимизация: рисуем красный и оранжевый уголёк ОДИН раз в маленький холст,
+    // а потом каждый кадр просто копируем готовую картинку (drawImage) — это очень дёшево.
+    const makeSprite = (hue) => {
+      const s = document.createElement('canvas');
+      s.width = s.height = 64;
+      const c = s.getContext('2d');
+      const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, `hsla(${hue}, 100%, 72%, 1)`);
+      g.addColorStop(0.35, `hsla(${hue}, 100%, 55%, 0.45)`);
+      g.addColorStop(1, `hsla(${hue}, 100%, 50%, 0)`);
+      c.fillStyle = g;
+      c.fillRect(0, 0, 64, 64);
+      return s;
+    };
+    const sprites = { 356: makeSprite(356), 28: makeSprite(28) };
 
     const resize = () => {
       w = hero.clientWidth;
@@ -115,16 +131,12 @@
         p.t += 0.02;
         p.x += p.vx + Math.sin(p.t) * 0.25;
         p.y -= p.vy;
-        const fade = Math.min(1, p.y / h) * p.life;
         if (p.y < -10) spawn(p, false);
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
-        g.addColorStop(0, `hsla(${p.hue}, 100%, 70%, ${fade})`);
-        g.addColorStop(1, `hsla(${p.hue}, 100%, 50%, 0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 6, 0, Math.PI * 2);
-        ctx.fill();
+        const size = p.r * 12;
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.y / h) * p.life);
+        ctx.drawImage(sprites[p.hue], p.x - size / 2, p.y - size / 2, size, size);
       }
+      ctx.globalAlpha = 1;
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
